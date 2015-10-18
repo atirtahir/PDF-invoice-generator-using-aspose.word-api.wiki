@@ -61,3 +61,5 @@ Save the invoice
 doc.Save(path + "Invoice.pdf");
 * Generated PDF Invoice: 
 https://www.dropbox.com/s/92juw3ss1fk8l2q/pdf.PNG?dl=0
+* Facing missing reference errors:
+If you face errors like missing references, then it's mean you need to update your nuget package, right click on solution and select "enable nuget package restore", then build it again.
