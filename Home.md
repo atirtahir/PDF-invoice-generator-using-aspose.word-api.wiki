@@ -72,6 +72,7 @@ Add logo on the invoice
                     builder.InsertImage(image);
                 }
 }
+
 Saving the invoice 
 
  string filename = "Invoice.pdf";
