@@ -16,26 +16,40 @@ DocumentBuilder builder = new DocumentBuilder(doc);
 Define path where invoice will be saved, design a simple format for the invoice, map user’s entered information in the template.
   	     builder.StartTable();
             builder.InsertCell();
-            builder.InsertField(FieldType.FieldPage, false);
-            builder.ParagraphFormat.Alignment = ParagraphAlignment.Left;
-            builder.InsertBreak(BreakType.LineBreak);
-            builder.Writeln("To: Mr. " + cname.Value);
-            builder.InsertBreak(BreakType.LineBreak);
-            builder.Writeln("Product Information: " + pinfo.Value);
-            builder.InsertBreak(BreakType.LineBreak);
-            builder.Writeln("Product Price: " + price.Value);
-            builder.InsertBreak(BreakType.LineBreak);
-            builder.Writeln("Date: " + currentDate);
+            builder.Writeln("Item(s)");
+            builder.InsertCell();
+            builder.Writeln("Quantity");
+            builder.InsertCell();
+            builder.Writeln("Price");
+            builder.EndRow();
+
+            builder.InsertCell();
+            builder.Writeln(item1.Value);
+            builder.InsertCell();
+            builder.Writeln(qty1.Value);
+            builder.InsertCell();
+            builder.Writeln(price1.Value);
+            builder.EndRow();
+
+            builder.InsertCell();
+            builder.Writeln(item2.Value);
+            builder.InsertCell();
+            builder.Writeln(qty2.Value);
+            builder.InsertCell();
+            builder.Writeln(price2.Value);
+            builder.EndRow();
+            builder.InsertCell();
+            builder.Writeln(item3.Value);
+            builder.InsertCell();
+            builder.Writeln(qty3.Value);
+            builder.InsertCell();
+            builder.Writeln(price3.Value);
+            builder.EndRow();
             builder.EndTable();
 
-            builder.InsertBreak(BreakType.ParagraphBreak);
-            builder.ParagraphFormat.Alignment = ParagraphAlignment.Left;
-            builder.Writeln("Dear " + cname.Value);
-            builder.InsertBreak(BreakType.ParagraphBreak);
-            builder.Writeln(msg.Value);
-            builder.InsertBreak(BreakType.ParagraphBreak);
-            builder.Writeln("Thanks");
-        builder.Writeln("Project Manager");
+             builder.Writeln("Thanks");
+            builder.Writeln("Project Manager");
+
 Add logo on the invoice
          if (Request.Files.Count > 0)
 {
@@ -57,8 +71,10 @@ Add logo on the invoice
                     builder.InsertImage(image);
                 }
 }
-Save the invoice 
-doc.Save(path + "Invoice.pdf");
+Saving the invoice 
+ string filename = "Invoice.pdf";
+ Response.Redirect("~/Files/"+filename+"");
+As you will press the generate invoice button, invoice will appear in browser in same tab, you can view it, print it or download it to your desired location.
 * Generated PDF Invoice: 
 https://www.dropbox.com/s/92juw3ss1fk8l2q/pdf.PNG?dl=0
 * Facing missing reference errors:
