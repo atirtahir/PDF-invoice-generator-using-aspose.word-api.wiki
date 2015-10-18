@@ -7,7 +7,7 @@ Aspose.Words for .NET is an advanced component and class library for .NET that e
 Before you take the leap, get a few things in order, all you need to do is, add a reference of Aspose.Words using package manager console in visual studio.
 * Design a Web Form
 Design a simple web input form, where invoice sender will input important information, like this,
-https://www.dropbox.com/s/95ca2cedc8gboyi/form%20filled.PNG?dl=0
+https://www.dropbox.com/s/eyclz46wiowb8c1/form.PNG?dl=0
 * Generate Invoice in PDF: 
 Initiate new objects 
 Document doc = new Document();
@@ -79,6 +79,6 @@ Saving the invoice
 
 As you will press the generate invoice button, invoice will appear in browser in same tab, you can view it, print it or download it to your desired location.
 * Generated PDF Invoice: 
-https://www.dropbox.com/s/92juw3ss1fk8l2q/pdf.PNG?dl=0
+https://www.dropbox.com/s/celbfwy9z9g6a61/invoice.PNG?dl=0
 * Facing missing reference errors:
 If you face errors like missing references, then it's mean you need to update your nuget package, right click on solution and select "enable nuget package restore", then build it again.
