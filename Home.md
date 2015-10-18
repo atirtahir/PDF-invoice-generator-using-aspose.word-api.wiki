@@ -75,6 +75,7 @@ Add logo on the invoice
 Saving the invoice 
 
  string filename = "Invoice.pdf";
+
  Response.Redirect("~/Files/"+filename+"");
 
 As you will press the generate invoice button, invoice will appear in browser in same tab, you can view it, print it or download it to your desired location.
