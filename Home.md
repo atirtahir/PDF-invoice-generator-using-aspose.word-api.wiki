@@ -14,7 +14,8 @@ Document doc = new Document();
 and
 DocumentBuilder builder = new DocumentBuilder(doc);
 Define path where invoice will be saved, design a simple format for the invoice, map user’s entered information in the template.
-  	     builder.StartTable();
+
+  	    builder.StartTable();
             builder.InsertCell();
             builder.Writeln("Item(s)");
             builder.InsertCell();
