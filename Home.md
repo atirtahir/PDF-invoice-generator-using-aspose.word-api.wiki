@@ -29,6 +29,9 @@ DocumentBuilder builder = new DocumentBuilder(doc);
             Document doc = new Document(templatePath + "MailMerge Template.docx");
 
 2. Merge the user's input values with MergeFields in the template
+you can get help from here too
+
+http://www.aspose.com/docs/display/wordsnet/How+to++Execute+Simple+Mail+Merge
 
   doc.MailMerge.Execute(new string[] { "CompanyName", "Email", "Address", "MyImage", "ClientName", "ClientEmail",       "ClientAddress" },new object[] { comname.Value, compmail.Value, add.Value, File.ReadAllBytes(pathOfLogo), cname.Value, mail.Value, clientaddress.Value});
 
