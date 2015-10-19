@@ -38,6 +38,7 @@ And finally
  doc.MailMerge.ExecuteWithRegions(dSet);
 
 4. Add logo on the invoice
+
          if (Request.Files.Count > 0)
          {
          var file2 = Request.Files[0];
@@ -52,6 +53,7 @@ And finally
          }
          }
 
+now fetch this uploaded image and merge it with image mergefield on the document
 
 5. Saving the invoice 
 
