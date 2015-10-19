@@ -1,5 +1,5 @@
 # Stand-alone ASP.NET web application that generates invoices in PDF using Aspose.Words for .NET from user input
-## # Introduction:
+## Introduction:
 Aspose.Words.Asp.Net is a web based application to generate PDF invoices online, invoice sender will input product name, details, price and his company’s log and press generate invoice button and invoice will be generated.
 ## About Aspose.Words: 
 Aspose.Words for .NET is an advanced component and class library for .NET that enables you to perform a wide range of document processing tasks directly within your .NET applications.Aspose.Words for .NET supports DOC, OOXML, RTF, HTML, OpenDocument, PDF, XPS, EPUB and other formats. With Aspose.Words you can view, generate, modify, convert, render and print documents without using Microsoft Word.
@@ -15,50 +15,31 @@ Design a simple web input form, where invoice sender will input important inform
 https://www.dropbox.com/s/eyclz46wiowb8c1/form.PNG?dl=0
 ## Generate Invoice in PDF: 
 Initiate new objects 
+
 Document doc = new Document();
+
 and
+
 DocumentBuilder builder = new DocumentBuilder(doc);
-Define path where invoice will be saved, design a simple format for the invoice, map user’s entered information in the template.
 
-  	    builder.StartTable();
-            builder.InsertCell();
-            builder.Writeln("Item(s)");
-            builder.InsertCell();
-            builder.Writeln("Quantity");
-            builder.InsertCell();
-            builder.Writeln("Price");
-            builder.EndRow();
+1. Get the MailMerge template from the folder 
 
-            builder.InsertCell();
-            builder.Writeln(item1.Value);
-            builder.InsertCell();
-            builder.Writeln(qty1.Value);
-            builder.InsertCell();
-            builder.Writeln(price1.Value);
-            builder.EndRow();
+            string templatePath = Server.MapPath("~/Template/");
+            //string logoPath = Server.MapPath("~/App_Data/"); 
+            Document doc = new Document(templatePath + "MailMerge Template.docx");
 
-            builder.InsertCell();
-            builder.Writeln(item2.Value);
-            builder.InsertCell();
-            builder.Writeln(qty2.Value);
-            builder.InsertCell();
-            builder.Writeln(price2.Value);
-            builder.EndRow();
-            builder.InsertCell();
-            builder.Writeln(item3.Value);
-            builder.InsertCell();
-            builder.Writeln(qty3.Value);
-            builder.InsertCell();
-            builder.Writeln(price3.Value);
-            builder.EndRow();
-            builder.EndTable();
+2. Merge the user's input values with MergeFields in the template
 
-             builder.Writeln("Thanks");
-            builder.Writeln("Project Manager");
+  doc.MailMerge.Execute(new string[] { "CompanyName", "Email", "Address", "MyImage", "ClientName", "ClientEmail",       "ClientAddress" },new object[] { comname.Value, compmail.Value, add.Value, File.ReadAllBytes(pathOfLogo), cname.Value, mail.Value, clientaddress.Value});
 
-Add logo on the invoice
+3. Merge items entered in data grid view with mergefield table in the template, for this purpose you need to fetch rows from the datagridview, store rows in datarow, load datarow in datatable and in the end load datatable in dataset.
+And finally 
+
+ doc.MailMerge.ExecuteWithRegions(dSet);
+
+4. Add logo on the invoice
          if (Request.Files.Count > 0)
-{
+         {
          var file2 = Request.Files[0];
 
          if (file2 != null && file2.ContentLength > 0)
@@ -66,26 +47,21 @@ Add logo on the invoice
 
                     var fileName = Path.GetFileName(file2.FileName);
                     var pathOfLogo = Path.Combine(Server.MapPath("~/App_Data/"), fileName);
-                    file2.SaveAs(pathOfLogo);
-                    builder.InsertBreak(BreakType.LineBreak);
+                    file2.SaveAs(pathOfLogo); 
+ 
+         }
+         }
 
-                    //upload logo to the doc
-                    System.Drawing.Image image = System.Drawing.Image.FromFile(pathOfLogo);
-                    builder.MoveToDocumentStart();
-                    builder.InsertBreak(BreakType.LineBreak);
-                    builder.PageSetup.Orientation = Aspose.Words.Orientation.Portrait;
-                    builder.InsertImage(image);
-                }
-}
 
-Saving the invoice 
+5. Saving the invoice 
 
  string filename = "Invoice.pdf";
 
  Response.Redirect("~/Files/"+filename+"");
 
 As you will press the generate invoice button, invoice will appear in browser in same tab, you can view it, print it or download it to your desired location.
-* Generated PDF Invoice: 
+
+## Generated PDF Invoice: 
 https://www.dropbox.com/s/92juw3ss1fk8l2q/pdf.PNG?dl=0
-* Facing missing reference errors:
+## Facing missing reference errors:
 If you face errors like missing references, then it's mean you need to update your nuget package, right click on solution and select "enable nuget package restore", then build it again.
