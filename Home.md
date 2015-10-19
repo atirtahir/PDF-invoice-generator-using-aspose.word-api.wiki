@@ -81,6 +81,6 @@ Saving the invoice
 
 As you will press the generate invoice button, invoice will appear in browser in same tab, you can view it, print it or download it to your desired location.
 * Generated PDF Invoice: 
-https://www.dropbox.com/s/celbfwy9z9g6a61/invoice.PNG?dl=0
+https://www.dropbox.com/s/92juw3ss1fk8l2q/pdf.PNG?dl=0
 * Facing missing reference errors:
 If you face errors like missing references, then it's mean you need to update your nuget package, right click on solution and select "enable nuget package restore", then build it again.
