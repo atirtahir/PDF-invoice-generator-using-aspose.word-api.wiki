@@ -1,5 +1,5 @@
 # Stand-alone ASP.NET web application that generates invoices in PDF using Aspose.Words for .NET from user input
-## Introduction:
+## Introduction
 Aspose.Words.Asp.Net is a web based application to generate PDF invoices online, invoice sender will input product name, details, price and his company’s log and press generate invoice button and invoice will be generated.
 ## About Aspose.Words: 
 Aspose.Words for .NET is an advanced component and class library for .NET that enables you to perform a wide range of document processing tasks directly within your .NET applications.Aspose.Words for .NET supports DOC, OOXML, RTF, HTML, OpenDocument, PDF, XPS, EPUB and other formats. With Aspose.Words you can view, generate, modify, convert, render and print documents without using Microsoft Word.
@@ -66,7 +66,7 @@ now fetch this uploaded image and merge it with image mergefield on the document
 
 As you will press the generate invoice button, invoice will appear in browser in same tab, you can view it, print it or download it to your desired location.
 
-## Generated PDF Invoice: 
+## Generated PDF Invoice
 https://www.dropbox.com/s/92juw3ss1fk8l2q/pdf.PNG?dl=0
-## Facing missing reference errors:
+## Facing missing reference errors
 If you face errors like missing references, then it's mean you need to update your nuget package, right click on solution and select "enable nuget package restore", then build it again.
